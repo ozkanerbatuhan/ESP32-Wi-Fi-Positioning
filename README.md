@@ -7,7 +7,7 @@ Scans the Wi-Fi access points around the board and shows for each one:
 - **RSSI**: signal strength in dBm, smoothed between scans
 - **Estimated distance** in metres
 
-The board runs in **APSTA mode**: it opens its own Wi-Fi network (`ESP32-Locator`), serves a
+The board runs in **APSTA mode**: it opens its own Wi-Fi network (`ESP32-Locator-XXXX`), serves a
 **web page** on it, and scans the surroundings at the same time. Join that network from a phone or
 a computer to watch the live data and to calibrate the distance. The board does not have to connect
 to any other network.
@@ -15,13 +15,20 @@ to any other network.
 ## Using the web page
 
 1. Flash and start the board (see [Build and flash](#build-and-flash)).
-2. Join the **ESP32-Locator** Wi-Fi network (password **12345678**).
+2. Join the **ESP32-Locator-XXXX** Wi-Fi network (default password **12345678**). `XXXX` is the end
+   of the board's MAC address, so two boards in one room have different names.
 3. Open **http://192.168.4.1** in a browser.
 4. The nearby networks are listed live with SSID, MAC address, dBm (with the min..max range),
    channel and estimated distance.
 
-The network name and password are the same on every board. Change `AP_SSID` and `AP_PASS` in
-`main/main.c` if that matters where you use it.
+The default password is the same on every board, so change it if that matters where you use it. Run
+`idf.py menuconfig` and open **Wi-Fi Locator SoftAP Configuration**:
+
+| Option | Default | What it does |
+|---|---|---|
+| SoftAP SSID prefix | `ESP32-Locator` | start of the network name (at most 27 characters are used) |
+| SoftAP WPA2 password | `12345678` | at least 8 characters; with a shorter one the board logs an error and restarts |
+| SoftAP Wi-Fi channel | `1` | 1 to 13 |
 
 ### 10 second calibration
 

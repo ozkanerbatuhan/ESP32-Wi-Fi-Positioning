@@ -1,0 +1,23 @@
+menu "Wi-Fi Locator SoftAP Configuration"
+
+    config AP_SSID_PREFIX
+        string "SoftAP SSID prefix"
+        default "ESP32-Locator"
+        help
+            Base Wi-Fi network name. The last two bytes of the device MAC address
+            will be appended automatically so multiple boards can be told apart.
+
+    config AP_PASSWORD
+        string "SoftAP WPA2 password"
+        default "12345678"
+        help
+            WPA2 password for the SoftAP. Must be at least 8 characters long.
+
+    config AP_CHANNEL
+        int "SoftAP Wi-Fi channel"
+        range 1 13
+        default 1
+        help
+            Wi-Fi channel used by the SoftAP.
+
+endmenu

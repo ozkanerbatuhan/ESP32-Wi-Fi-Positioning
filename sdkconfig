@@ -987,6 +987,17 @@ CONFIG_PARTITION_TABLE_MD5=y
 # end of Partition Table
 
 #
+# Wi-Fi Locator SoftAP Configuration
+#
+# default:
+CONFIG_AP_SSID_PREFIX="ESP32-Locator"
+# default:
+CONFIG_AP_PASSWORD="12345678"
+# default:
+CONFIG_AP_CHANNEL=1
+# end of Wi-Fi Locator SoftAP Configuration
+
+#
 # Compiler options
 #
 # default:
