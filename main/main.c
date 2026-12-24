@@ -437,7 +437,8 @@ static void wifi_init_apsta(void)
             .authmode = WIFI_AUTH_WPA2_PSK,
         },
     };
-    strlcpy((char *)ap.ap.ssid, ssid, sizeof(ap.ap.ssid));
+    /* A 32 byte SSID fills the field, so there is no room for a terminator. */
+    memcpy(ap.ap.ssid, ssid, strlen(ssid));
     ap.ap.ssid_len = strlen(ssid);
     strlcpy((char *)ap.ap.password, CONFIG_AP_PASSWORD, sizeof(ap.ap.password));
 
